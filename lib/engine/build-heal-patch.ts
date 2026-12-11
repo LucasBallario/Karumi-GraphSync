@@ -12,13 +12,12 @@ export function buildHealPatch(
     const node = graph.nodes.find((n) => n.id === f.nodeId);
     if (!node) continue;
 
-    const to = extractNewValue(f.evidence);
     if (f.suggestedOp === "rename_label") {
       ops.push({
         type: "rename_label",
         nodeId: node.id,
         from: node.copy,
-        to: to ?? undefined,
+        to: extractLabel(f.evidence) ?? undefined,
         reason: `Update copy for ${node.label}`,
       });
     } else if (f.suggestedOp === "retarget_selector") {
@@ -26,7 +25,7 @@ export function buildHealPatch(
         type: "retarget_selector",
         nodeId: node.id,
         from: node.selector,
-        to: to ?? undefined,
+        to: extractTestId(f.evidence) ?? undefined,
         reason: `Retarget selector for ${node.label}`,
       });
     } else if (f.suggestedOp === "update_route") {
@@ -34,7 +33,7 @@ export function buildHealPatch(
         type: "update_route",
         nodeId: node.id,
         from: node.route,
-        to: to ?? undefined,
+        to: extractRoute(f.evidence) ?? undefined,
         reason: `Update route for ${node.label}`,
       });
     }
@@ -56,14 +55,22 @@ export function buildHealPatch(
   return { prId, ops, preview };
 }
 
-function extractNewValue(evidence: string): string | null {
-  const testid = evidence.match(/data-testid="([^"]+)"/);
-  if (testid) return testid[1];
-  const href = evidence.match(/href="(\/[^"]+)"/);
-  if (href) return href[1];
-  const route = evidence.match(/data-route="(\/[^"]+)"/);
-  if (route) return route[1];
+function extractTestId(evidence: string): string | null {
+  return evidence.match(/data-testid="([^"]+)"/)?.[1] ?? null;
+}
+
+function extractRoute(evidence: string): string | null {
+  return (
+    evidence.match(/href="(\/[^"]+)"/)?.[1] ??
+    evidence.match(/data-route="(\/[^"]+)"/)?.[1] ??
+    null
+  );
+}
+
+function extractLabel(evidence: string): string | null {
   const text = evidence.match(/>([^<>{}\n]{3,})</);
   if (text) return text[1].trim();
-  return null;
+  // "was X" drift evidence may still include the new label in quotes
+  const quoted = evidence.match(/["']([A-Za-z][^"']{2,})["']/);
+  return quoted?.[1] ?? null;
 }

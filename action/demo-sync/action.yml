@@ -1,0 +1,29 @@
+name: Demo Sync
+description: Analyze PR diffs against the Demo Sync Knowledge Graph and comment impact.
+inputs:
+  diff-path:
+    description: Path to a unified diff file
+    required: true
+  pr-id:
+    description: Pull request identifier
+    required: true
+  dashboard-url:
+    description: Base URL of Demo Sync dashboard (optional)
+    required: false
+    default: ""
+  fail-on-break:
+    description: Fail the job when risk is journey_break
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Demo Sync dry-run
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}/../.."
+        npx tsx scripts/action-dry-run.ts \
+          --diff-path "${{ inputs.diff-path }}" \
+          --pr-id "${{ inputs.pr-id }}" \
+          --dashboard-url "${{ inputs.dashboard-url }}" \
+          --fail-on-break "${{ inputs.fail-on-break }}"
