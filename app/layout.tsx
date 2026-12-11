@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,8 +8,14 @@ const inter = Inter({
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Demo Sync",
+  title: "Demo Sync · Karumi",
   description:
     "Keep Karumi’s Knowledge Graph in lockstep with every engineering deploy.",
 };
@@ -21,7 +27,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.variable} style={{ fontFamily: "var(--font-body)" }}>
+      <body
+        className={`${inter.variable} ${fraunces.variable}`}
+        style={
+          {
+            fontFamily: "var(--font-body)",
+            ["--font-display" as string]:
+              "var(--font-fraunces), Fraunces, serif",
+          } as React.CSSProperties
+        }
+      >
         {children}
       </body>
     </html>

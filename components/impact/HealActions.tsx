@@ -38,35 +38,23 @@ export function HealActions({
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+    <div
+      className="panel"
+      style={{ padding: 20, display: "flex", flexDirection: "column", gap: 14 }}
+    >
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <button
           type="button"
+          className="btn-primary"
           onClick={approve}
           disabled={busy}
-          style={{
-            background: "var(--color-primary)",
-            color: "var(--color-canvas)",
-            border: "none",
-            borderRadius: "var(--radius-md)",
-            padding: "10px 18px",
-            fontFamily: "var(--font-display)",
-            fontSize: 18,
-            cursor: busy ? "wait" : "pointer",
-          }}
         >
           {busy ? "Applying…" : "Approve Auto-Heal"}
         </button>
         <button
           type="button"
+          className="btn-secondary"
           onClick={() => setShowPatch((v) => !v)}
-          style={{
-            background: "transparent",
-            border: "1px solid var(--color-hairline)",
-            borderRadius: "var(--radius-md)",
-            padding: "10px 18px",
-            cursor: "pointer",
-          }}
         >
           {showPatch ? "Hide patch" : "View patch"}
         </button>
@@ -78,7 +66,7 @@ export function HealActions({
         <pre
           style={{
             margin: 0,
-            padding: 12,
+            padding: 14,
             background: "var(--color-surface)",
             border: "1px solid var(--color-hairline)",
             borderRadius: "var(--radius-md)",

@@ -18,11 +18,10 @@ export default function SyncPage() {
   const events = listEvents();
 
   return (
-    <Shell title="Sync status">
-      <p style={{ color: "var(--color-faint)", marginTop: -8, marginBottom: 28 }}>
-        Engineering releases stay tied to live demos — Sales and CS see what is
-        synced vs pending review.
-      </p>
+    <Shell
+      title="Sync status"
+      lede="Engineering releases stay tied to live demos — Sales and CS see what is synced vs pending review."
+    >
       <div
         style={{
           display: "grid",
@@ -31,11 +30,29 @@ export default function SyncPage() {
         }}
       >
         <section>
-          <h2 style={{ fontSize: 18, marginBottom: 12 }}>Demo journeys</h2>
+          <h2
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 22,
+              margin: "0 0 14px",
+              fontWeight: 400,
+            }}
+          >
+            Demo journeys
+          </h2>
           <JourneyStatusList journeys={journeys} />
         </section>
         <section>
-          <h2 style={{ fontSize: 18, marginBottom: 12 }}>Release timeline</h2>
+          <h2
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 22,
+              margin: "0 0 14px",
+              fontWeight: 400,
+            }}
+          >
+            Release timeline
+          </h2>
           <SyncTimeline events={events} />
         </section>
       </div>

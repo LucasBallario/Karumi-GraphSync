@@ -1,66 +1,45 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function Shell({
   children,
   title,
+  lede,
 }: {
   children: React.ReactNode;
   title?: string;
+  lede?: string;
 }) {
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--color-surface)",
-        color: "var(--color-body)",
-      }}
-    >
-      <header
-        style={{
-          borderBottom: "1px solid var(--color-hairline)",
-          background: "var(--color-canvas)",
-          padding: "16px 24px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 24,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
-          <Link
-            href="/"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: 28,
-              textDecoration: "none",
-              color: "var(--color-ink)",
-            }}
-          >
-            Demo Sync
-          </Link>
-          <span style={{ color: "var(--color-neutral)", fontSize: 13 }}>
-            Keep Karumi’s Knowledge Graph in lockstep with every deploy
+    <div className="app-shell">
+      <header className="app-header">
+        <Link href="/" className="app-brand" style={{ textDecoration: "none" }}>
+          <span className="app-brand-mark">
+            <Image
+              src="/logo-karumi.svg"
+              alt="Karumi"
+              width={107}
+              height={20}
+              priority
+            />
           </span>
-        </div>
-        <nav style={{ display: "flex", gap: 16, fontSize: 14, fontWeight: 600, alignItems: "center" }}>
+          <span className="app-brand-divider" aria-hidden />
+          <span className="app-brand-copy">
+            <span className="app-brand-product">Demo Sync</span>
+            <span className="app-brand-tagline">
+              Knowledge Graph in lockstep with every deploy
+            </span>
+          </span>
+        </Link>
+        <nav className="app-nav">
           <Link href="/">Inbox</Link>
           <Link href="/sync">Sync status</Link>
           <Link href="/connect">Connect GitHub</Link>
         </nav>
       </header>
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 24px" }}>
-        {title ? (
-          <h1
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: 40,
-              fontWeight: 400,
-              margin: "0 0 24px",
-            }}
-          >
-            {title}
-          </h1>
-        ) : null}
+      <div className="app-main">
+        {title ? <h1 className="app-title">{title}</h1> : null}
+        {lede ? <p className="app-lede">{lede}</p> : null}
         {children}
       </div>
     </div>

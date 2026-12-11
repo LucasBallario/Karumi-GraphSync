@@ -80,10 +80,7 @@ export default async function ImpactPage({
   const graph = getAdapter().getGraph();
 
   return (
-    <Shell title={meta.title}>
-      <p style={{ marginTop: -12, marginBottom: 20, color: "var(--color-faint)" }}>
-        {stored.report.summary}
-      </p>
+    <Shell title={meta.title} lede={stored.report.summary}>
       <div
         style={{
           display: "grid",
@@ -93,16 +90,49 @@ export default async function ImpactPage({
         }}
       >
         <section>
-          <h2 style={{ fontSize: 16, margin: "0 0 8px" }}>Code diff</h2>
-          <DiffPane diff={diff || "(diff unavailable)"} />
+          <h2
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 18,
+              margin: "0 0 10px",
+              fontWeight: 400,
+            }}
+          >
+            Code diff
+          </h2>
+          <div className="panel">
+            <DiffPane diff={diff || "(diff unavailable)"} />
+          </div>
         </section>
         <section>
-          <h2 style={{ fontSize: 16, margin: "0 0 8px" }}>Knowledge Graph</h2>
-          <GraphNodesPane findings={stored.report.findings} graph={graph} />
+          <h2
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 18,
+              margin: "0 0 10px",
+              fontWeight: 400,
+            }}
+          >
+            Knowledge Graph
+          </h2>
+          <div className="panel" style={{ padding: 14 }}>
+            <GraphNodesPane findings={stored.report.findings} graph={graph} />
+          </div>
         </section>
         <section>
-          <h2 style={{ fontSize: 16, margin: "0 0 8px" }}>Demo journeys</h2>
-          <JourneysPane report={stored.report} graph={graph} />
+          <h2
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 18,
+              margin: "0 0 10px",
+              fontWeight: 400,
+            }}
+          >
+            Demo journeys
+          </h2>
+          <div className="panel" style={{ padding: 14 }}>
+            <JourneysPane report={stored.report} graph={graph} />
+          </div>
         </section>
       </div>
       <HealActions prId={prId} patch={stored.patch} />

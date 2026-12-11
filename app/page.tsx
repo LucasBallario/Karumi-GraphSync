@@ -25,10 +25,10 @@ function ensureSeeded(): PullRequestMeta[] {
 export default function Home() {
   const prs = ensureSeeded();
   return (
-    <Shell title="Inbox">
-      <p style={{ color: "var(--color-faint)", marginTop: -8, marginBottom: 24 }}>
-        Open a PR to see Knowledge Graph impact before merge.
-      </p>
+    <Shell
+      title="Inbox"
+      lede="Open a PR to see Knowledge Graph impact before merge."
+    >
       <PrList prs={prs} />
     </Shell>
   );

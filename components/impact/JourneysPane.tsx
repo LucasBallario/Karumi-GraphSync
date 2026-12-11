@@ -20,12 +20,12 @@ export function JourneysPane({
         affected.map((j) => (
           <div
             key={j.id}
-            style={{
-              border: "1px solid var(--color-hairline)",
-              borderRadius: "var(--radius-md)",
-              padding: 12,
-              background: "var(--color-canvas)",
-            }}
+              style={{
+                border: "1px solid var(--color-hairline)",
+                borderRadius: "var(--radius-md)",
+                padding: 12,
+                background: "rgba(251, 249, 245, 0.7)",
+              }}
           >
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <strong>{j.name}</strong>

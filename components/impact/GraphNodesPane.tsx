@@ -22,7 +22,7 @@ export function GraphNodesPane({
                 border: "1px solid var(--color-hairline)",
                 borderRadius: "var(--radius-md)",
                 padding: 12,
-                background: "var(--color-canvas)",
+                background: "rgba(251, 249, 245, 0.7)",
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>

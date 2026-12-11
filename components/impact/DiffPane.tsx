@@ -11,7 +11,7 @@ export function DiffPane({ diff }: { diff: string }) {
         lineHeight: 1.5,
         overflow: "auto",
         maxHeight: 480,
-        borderRadius: "var(--radius-lg)",
+        borderRadius: 0,
       }}
     >
       {diff.split("\n").map((line, i) => {

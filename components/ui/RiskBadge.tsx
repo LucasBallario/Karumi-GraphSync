@@ -1,9 +1,9 @@
 import type { Risk } from "@/lib/types";
 
 const STYLES: Record<Risk, { bg: string; fg: string }> = {
-  safe: { bg: "#F1EFEB", fg: "var(--color-faint)" },
-  selector_fix: { bg: "#FFF1E8", fg: "var(--color-accent-warm)" },
-  journey_break: { bg: "#FDECEC", fg: "var(--color-accent)" },
+  safe: { bg: "rgba(241, 239, 235, 0.95)", fg: "#57534E" },
+  selector_fix: { bg: "rgba(255, 241, 232, 0.95)", fg: "#C2410C" },
+  journey_break: { bg: "rgba(253, 236, 236, 0.95)", fg: "#DB4F51" },
 };
 
 export function RiskBadge({ risk }: { risk?: Risk }) {
@@ -17,13 +17,13 @@ export function RiskBadge({ risk }: { risk?: Risk }) {
     <span
       style={{
         display: "inline-block",
-        padding: "2px 8px",
-        borderRadius: "var(--radius-md)",
+        padding: "3px 9px",
+        borderRadius: "var(--radius-pill)",
         background: s.bg,
         color: s.fg,
-        fontSize: 12,
+        fontSize: 11,
         fontWeight: 600,
-        letterSpacing: 0.2,
+        letterSpacing: "0.02em",
       }}
     >
       {risk}
