@@ -16,7 +16,7 @@ export function analyzeDiff(
       risk: "safe",
       findings: [],
       affectedJourneyIds: [],
-      summary: "No UI surface signals.",
+      summary: "No UI changes in this diff.",
     };
     return { report, patch: buildHealPatch(prId, [], graph) };
   }
@@ -45,13 +45,15 @@ function buildSummary(
     .join(", ");
 
   if (risk === "journey_break") {
-    return `This PR breaks ${affectedJourneyIds.length} demo journey(s): ${names}.`;
+    const n = affectedJourneyIds.length;
+    return `This PR breaks ${n} demo${n === 1 ? "" : "s"}: ${names}.`;
   }
   if (risk === "selector_fix") {
-    return `This PR drifts ${affectedJourneyIds.length || findings.length} demo selector(s)/labels.`;
+    const n = affectedJourneyIds.length || findings.length;
+    return `Labels or selectors moved in ways that will trip ${n} demo${n === 1 ? "" : "s"}.`;
   }
   if (findings.some((f) => f.changeType === "unmapped")) {
-    return "No active demos broken. New UI surface is unmapped.";
+    return "Existing demos still match. New UI isn't in the graph yet.";
   }
-  return "No UI surface signals.";
+  return "No UI changes in this diff.";
 }

@@ -2,7 +2,7 @@
   {
     "id": "journey_settings_tour",
     "name": "Settings tour",
-    "description": "Walk a prospect through Nova workspace settings.",
+    "description": "Take someone through Nova’s workspace settings.",
     "state": "synced",
     "steps": [
       {
@@ -15,7 +15,7 @@
   {
     "id": "journey_create_project",
     "name": "Create project",
-    "description": "Show how to create a new project end to end.",
+    "description": "Create a project from the list through the form.",
     "state": "synced",
     "steps": [
       {
@@ -38,7 +38,7 @@
   {
     "id": "journey_workspace_overview",
     "name": "Workspace overview",
-    "description": "High-level tour of the projects workspace.",
+    "description": "Quick pass over the projects workspace.",
     "state": "synced",
     "steps": [
       {

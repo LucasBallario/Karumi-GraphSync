@@ -5,7 +5,7 @@ export function SyncTimeline({ events }: { events: SyncEvent[] }) {
     return (
       <div className="panel" style={{ padding: 20 }}>
         <p style={{ color: "var(--color-neutral)", margin: 0 }}>
-          No sync events yet.
+          No events yet. Analyze a PR first.
         </p>
       </div>
     );

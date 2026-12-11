@@ -27,7 +27,7 @@ export function Shell({
           <span className="app-brand-copy">
             <span className="app-brand-product">Demo Sync</span>
             <span className="app-brand-tagline">
-              Knowledge Graph in lockstep with every deploy
+              Catch UI diffs that would break live demos
             </span>
           </span>
         </Link>
@@ -43,7 +43,7 @@ export function Shell({
         {children}
       </div>
       <footer className="app-footer">
-        Unofficial demo · not affiliated with or endorsed by Karumi
+        Unofficial demo. Not a Karumi product.
       </footer>
     </div>
   );

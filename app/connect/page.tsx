@@ -12,8 +12,8 @@ export default function ConnectPage() {
       title="Connect GitHub"
       lede={
         ready
-          ? "OAuth is configured. Sign in to merge live pull requests into the Inbox alongside the Nova fixtures."
-          : "GitHub OAuth is optional. Fixtures still work — this is only for live PRs."
+          ? "Credentials look good. Sign in to pull open PRs from your repo into the Inbox (fixtures stay too)."
+          : "Skip this if you're just trying the fixtures. You only need OAuth for real GitHub PRs."
       }
     >
       {ready ? (

@@ -11,7 +11,7 @@ export function GraphNodesPane({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {findings.length === 0 ? (
-        <p style={{ color: "var(--color-neutral)" }}>No graph nodes affected.</p>
+        <p style={{ color: "var(--color-neutral)" }}>Nothing in the graph matches this diff.</p>
       ) : (
         findings.map((f, i) => {
           const node = graph.nodes.find((n) => n.id === f.nodeId);
@@ -26,7 +26,7 @@ export function GraphNodesPane({
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
-                <strong>{node?.label ?? "Unmapped surface"}</strong>
+                <strong>{node?.label ?? "Not in the graph yet"}</strong>
                 <RiskBadge risk={f.severity} />
               </div>
               <div style={{ fontSize: 12, color: "var(--color-neutral)", marginTop: 6 }}>

@@ -27,7 +27,7 @@ export default function Home() {
   return (
     <Shell
       title="Inbox"
-      lede="Open a PR to see Knowledge Graph impact before merge."
+      lede="Pick a PR. See which live demos it would break before you merge."
     >
       <PrList prs={prs} />
     </Shell>

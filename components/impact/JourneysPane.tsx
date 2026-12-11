@@ -15,7 +15,7 @@ export function JourneysPane({
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <p style={{ margin: 0, fontSize: 14 }}>{report.summary}</p>
       {affected.length === 0 ? (
-        <p style={{ color: "var(--color-neutral)" }}>No active demos impacted.</p>
+        <p style={{ color: "var(--color-neutral)" }}>No demos depend on these changes.</p>
       ) : (
         affected.map((j) => (
           <div

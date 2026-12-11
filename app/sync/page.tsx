@@ -20,7 +20,7 @@ export default function SyncPage() {
   return (
     <Shell
       title="Sync status"
-      lede="Engineering releases stay tied to live demos — Sales and CS see what is synced vs pending review."
+      lede="Which demos match the current product, and which ones still need a heal after a release."
     >
       <div
         style={{

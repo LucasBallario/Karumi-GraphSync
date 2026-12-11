@@ -73,14 +73,14 @@ export function createLocalAdapter(initial: KnowledgeGraph): KarumiMcpAdapter {
         kind: "heal_applied",
         prId,
         at,
-        message: `Applied ${patch.ops.length} heal op(s) for ${prId}`,
+        message: `Applied ${patch.ops.length} heal op${patch.ops.length === 1 ? "" : "s"} on ${prId}`,
       });
       events.push({
         id: randomUUID(),
         kind: "journeys_synced",
         prId,
         at,
-        message: "Affected journeys marked healed_pending_deploy",
+        message: "Hit demos marked healed_pending_deploy",
       });
 
       graph = next;

@@ -72,7 +72,7 @@ export default async function ImpactPage({
   if (!stored) {
     return (
       <Shell title={meta.title}>
-        <p>No report yet. Provide a diff via the analyze API.</p>
+        <p>No report yet. Send a diff to the analyze API first.</p>
       </Shell>
     );
   }

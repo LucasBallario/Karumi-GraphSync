@@ -10,12 +10,12 @@ export function formatComment(
     "",
     report.summary,
     "",
-    `**Affected journeys:** ${report.affectedJourneyIds.length ? report.affectedJourneyIds.join(", ") : "none"}`,
+    `**Demos hit:** ${report.affectedJourneyIds.length ? report.affectedJourneyIds.join(", ") : "none"}`,
     "",
     "### Findings",
   ];
   if (report.findings.length === 0) {
-    lines.push("- No UI surface findings.");
+    lines.push("- Nothing in the UI surface.");
   } else {
     for (const f of report.findings) {
       lines.push(
@@ -27,7 +27,7 @@ export function formatComment(
   if (impactUrl) {
     lines.push(`[Open Impact view](${impactUrl})`);
   } else {
-    lines.push("_Dashboard unavailable — diagnosis included inline above._");
+    lines.push("_Dashboard is down; full diagnosis is inline above._");
   }
   return lines.join("\n");
 }

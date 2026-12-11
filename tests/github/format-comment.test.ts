@@ -25,6 +25,7 @@ describe("formatComment", () => {
     };
     const md = formatComment(report, patch, "http://localhost:3000/impact/p1");
     expect(md).toContain("selector_fix");
+    expect(md).toContain("Demos hit");
     expect(md).toContain("journey_settings_tour");
     expect(md).toContain("label_change");
     expect(md).toContain("rename_label");

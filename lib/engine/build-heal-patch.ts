@@ -18,7 +18,7 @@ export function buildHealPatch(
         nodeId: node.id,
         from: node.copy,
         to: extractLabel(f.evidence) ?? undefined,
-        reason: `Update copy for ${node.label}`,
+        reason: `Rename label on ${node.label}`,
       });
     } else if (f.suggestedOp === "retarget_selector") {
       ops.push({
@@ -26,7 +26,7 @@ export function buildHealPatch(
         nodeId: node.id,
         from: node.selector,
         to: extractTestId(f.evidence) ?? undefined,
-        reason: `Retarget selector for ${node.label}`,
+        reason: `Point selector at new testid for ${node.label}`,
       });
     } else if (f.suggestedOp === "update_route") {
       ops.push({
@@ -34,7 +34,7 @@ export function buildHealPatch(
         nodeId: node.id,
         from: node.route,
         to: extractRoute(f.evidence) ?? undefined,
-        reason: `Update route for ${node.label}`,
+        reason: `Move route for ${node.label}`,
       });
     }
   }
@@ -43,13 +43,13 @@ export function buildHealPatch(
   for (const f of unmapped) {
     ops.push({
       type: "flag_journey_review",
-      reason: `Unmapped UI surface: ${f.evidence}`,
+      reason: `UI not in graph yet: ${f.evidence}`,
     });
   }
 
   const preview =
     ops.length === 0
-      ? "No heal operations required."
+      ? "Nothing to heal."
       : ops.map((op) => `- ${op.type}: ${op.reason}${op.to ? ` → ${op.to}` : ""}`).join("\n");
 
   return { prId, ops, preview };

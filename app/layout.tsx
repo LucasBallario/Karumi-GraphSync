@@ -17,7 +17,7 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   title: "Demo Sync · Karumi",
   description:
-    "Keep Karumi’s Knowledge Graph in lockstep with every engineering deploy.",
+    "Unofficial Demo Sync prototype: spot PR UI changes that would break live product demos.",
 };
 
 export default function RootLayout({

@@ -38,7 +38,7 @@ export async function GET() {
         });
       }
     } catch {
-      warning = "GitHub unavailable — showing fixtures only.";
+      warning = "GitHub failed; showing fixtures only.";
     }
   }
 
