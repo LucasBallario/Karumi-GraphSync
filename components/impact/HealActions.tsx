@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { saveRuntime } from "@/lib/client/runtime-state";
 import type { HealPatch } from "@/lib/types";
 
 export function HealActions({
@@ -23,12 +24,18 @@ export function HealActions({
       const res = await fetch("/api/heal", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ prId }),
+        body: JSON.stringify({ prId, patch }),
       });
+      const data = await res.json();
       if (!res.ok) {
-        const data = await res.json();
         throw new Error(data.error ?? "Heal failed");
       }
+      // Vercel: Sync may hit another instance; keep heal result in the browser.
+      saveRuntime({
+        journeys: data.journeys,
+        events: data.events,
+        updatedAt: new Date().toISOString(),
+      });
       router.push(`/sync?prId=${encodeURIComponent(prId)}`);
       router.refresh();
     } catch (e) {
@@ -49,7 +56,7 @@ export function HealActions({
           onClick={approve}
           disabled={busy}
         >
-          {busy ? "Applying…" : "Approve Auto-Heal"}
+          {busy ? "Applying..." : "Approve Auto-Heal"}
         </button>
         <button
           type="button"

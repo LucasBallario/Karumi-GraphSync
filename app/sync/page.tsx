@@ -1,7 +1,12 @@
 import { Shell } from "@/components/ui/Shell";
-import { SyncTimeline } from "@/components/sync/SyncTimeline";
-import { JourneyStatusList } from "@/components/sync/JourneyStatusList";
-import { getDb, listEvents, listPrMetas, saveGraphSnapshot, upsertPrMeta } from "@/lib/db/client";
+import { SyncView } from "@/components/sync/SyncView";
+import {
+  getDb,
+  listEvents,
+  listPrMetas,
+  saveGraphSnapshot,
+  upsertPrMeta,
+} from "@/lib/db/client";
 import { listFixturePrs, loadSeed } from "@/lib/seed/load-seed";
 import { getAdapter } from "@/lib/server/get-adapter";
 
@@ -14,48 +19,16 @@ export default function SyncPage() {
     for (const pr of listFixturePrs()) upsertPrMeta(pr);
   }
   const adapter = getAdapter();
-  const journeys = adapter.listJourneys();
-  const events = listEvents();
 
   return (
     <Shell
       title="Sync status"
-      lede="Which demos match the current product, and which ones still need a heal after a release."
+      lede="Demos that still match the build, plus anything waiting on a heal."
     >
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          gap: 28,
-        }}
-      >
-        <section>
-          <h2
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: 22,
-              margin: "0 0 14px",
-              fontWeight: 400,
-            }}
-          >
-            Demo journeys
-          </h2>
-          <JourneyStatusList journeys={journeys} />
-        </section>
-        <section>
-          <h2
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: 22,
-              margin: "0 0 14px",
-              fontWeight: 400,
-            }}
-          >
-            Release timeline
-          </h2>
-          <SyncTimeline events={events} />
-        </section>
-      </div>
+      <SyncView
+        initialJourneys={adapter.listJourneys()}
+        initialEvents={listEvents()}
+      />
     </Shell>
   );
 }
