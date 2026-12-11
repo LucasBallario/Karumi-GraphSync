@@ -1,0 +1,12 @@
+diff --git a/components/Nav.tsx b/components/Nav.tsx
+--- a/components/Nav.tsx
++++ b/components/Nav.tsx
+@@ -1,5 +1,5 @@
+ export function Nav() {
+   return (
+     <nav>
+-      <Link href="/settings" data-testid="nav-settings">Settings</Link>
++      <Link href="/settings" data-testid="nav-workspace">Workspace</Link>
+     </nav>
+   );
+ }

@@ -1,0 +1,12 @@
+diff --git a/app/insights/page.tsx b/app/insights/page.tsx
+new file mode 100644
+--- /dev/null
++++ b/app/insights/page.tsx
+@@ -0,0 +1,7 @@
++export default function InsightsPage() {
++  return (
++    <main data-route="/insights">
++      <h1>Insights</h1>
++    </main>
++  );
++}

@@ -1,0 +1,7 @@
+{
+  "id": "fixture-pr-new-feature",
+  "source": "fixture",
+  "title": "Add Insights feature page",
+  "status": "open",
+  "diffFile": "pr-new-feature.diff"
+}

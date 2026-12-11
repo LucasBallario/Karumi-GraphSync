@@ -1,0 +1,34 @@
+[
+  {
+    "id": "node_nav_settings",
+    "kind": "copy",
+    "label": "Settings nav item",
+    "route": "/settings",
+    "selector": "nav-settings",
+    "copy": "Settings",
+    "fileHints": ["components/Nav.tsx"]
+  },
+  {
+    "id": "node_create_project_route",
+    "kind": "route",
+    "label": "Create project route",
+    "route": "/projects/new",
+    "fileHints": ["app/projects/new/page.tsx"]
+  },
+  {
+    "id": "node_create_project_cta",
+    "kind": "selector",
+    "label": "Create project CTA",
+    "route": "/projects",
+    "selector": "create-project",
+    "copy": "Create project",
+    "fileHints": ["components/CreateProjectButton.tsx"]
+  },
+  {
+    "id": "node_projects_list",
+    "kind": "screen",
+    "label": "Projects list",
+    "route": "/projects",
+    "fileHints": ["app/projects/page.tsx"]
+  }
+]

@@ -1,0 +1,28 @@
+diff --git a/app/projects/new/page.tsx b/app/projects/create/page.tsx
+similarity index 80%
+rename from app/projects/new/page.tsx
+rename to app/projects/create/page.tsx
+--- a/app/projects/new/page.tsx
++++ b/app/projects/create/page.tsx
+@@ -1,6 +1,6 @@
+ export default function CreateProjectPage() {
+   return (
+-    <main data-route="/projects/new">
++    <main data-route="/projects/create">
+       <h1>New project</h1>
+     </main>
+   );
+ }
+diff --git a/components/CreateProjectButton.tsx b/components/CreateProjectButton.tsx
+--- a/components/CreateProjectButton.tsx
++++ b/components/CreateProjectButton.tsx
+@@ -1,6 +1,6 @@
+ export function CreateProjectButton() {
+   return (
+-    <Link href="/projects/new" data-testid="create-project">
+-      Create project
++    <Link href="/projects/create" data-testid="start-project">
++      Start project
+     </Link>
+   );
+ }

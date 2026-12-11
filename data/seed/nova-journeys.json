@@ -1,0 +1,51 @@
+[
+  {
+    "id": "journey_settings_tour",
+    "name": "Settings tour",
+    "description": "Walk a prospect through Nova workspace settings.",
+    "state": "synced",
+    "steps": [
+      {
+        "id": "step_settings_nav",
+        "nodeId": "node_nav_settings",
+        "instruction": "Open Settings from the main navigation."
+      }
+    ]
+  },
+  {
+    "id": "journey_create_project",
+    "name": "Create project",
+    "description": "Show how to create a new project end to end.",
+    "state": "synced",
+    "steps": [
+      {
+        "id": "step_projects_list",
+        "nodeId": "node_projects_list",
+        "instruction": "Start on the Projects list."
+      },
+      {
+        "id": "step_create_cta",
+        "nodeId": "node_create_project_cta",
+        "instruction": "Click Create project."
+      },
+      {
+        "id": "step_create_route",
+        "nodeId": "node_create_project_route",
+        "instruction": "Land on the new-project form."
+      }
+    ]
+  },
+  {
+    "id": "journey_workspace_overview",
+    "name": "Workspace overview",
+    "description": "High-level tour of the projects workspace.",
+    "state": "synced",
+    "steps": [
+      {
+        "id": "step_overview_projects",
+        "nodeId": "node_projects_list",
+        "instruction": "Show the projects workspace overview."
+      }
+    ]
+  }
+]

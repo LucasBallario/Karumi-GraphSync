@@ -1,0 +1,7 @@
+{
+  "id": "fixture-pr-create-project-flow",
+  "source": "fixture",
+  "title": "Move create-project flow to /projects/create",
+  "status": "open",
+  "diffFile": "pr-create-project-flow.diff"
+}

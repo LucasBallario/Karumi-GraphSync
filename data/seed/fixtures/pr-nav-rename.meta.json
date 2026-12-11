@@ -1,0 +1,7 @@
+{
+  "id": "fixture-pr-nav-rename",
+  "source": "fixture",
+  "title": "Rename Settings nav to Workspace",
+  "status": "open",
+  "diffFile": "pr-nav-rename.diff"
+}
