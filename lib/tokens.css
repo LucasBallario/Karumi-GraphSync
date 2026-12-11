@@ -1,0 +1,19 @@
+:root {
+  --color-primary: #2c2724;
+  --color-canvas: #ffffff;
+  --color-surface: #fbf9f5;
+  --color-ink: #000000;
+  --color-body: #0c0a09;
+  --color-muted: #1c1917;
+  --color-faint: #44403c;
+  --color-hairline: #ebebeb;
+  --color-accent: #db4f51;
+  --color-accent-warm: #fe5a00;
+  --color-neutral: #7f7474;
+  --font-display: "Tiempos Headline", "Times New Roman", serif;
+  --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-md: rgba(12, 10, 9, 0.08) 0px 12px 24px -12px;
+}
