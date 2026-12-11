@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   const adapter = getAdapter();
   const proposed = adapter.proposeHeal(prId, stored.patch);
   const { graph, events } = adapter.applyHeal(prId, proposed);
-  persistAdapterGraph();
+  persistAdapterGraph(graph);
   for (const event of events) appendEvent(event);
 
   const meta =
