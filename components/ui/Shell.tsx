@@ -42,6 +42,9 @@ export function Shell({
         {lede ? <p className="app-lede">{lede}</p> : null}
         {children}
       </div>
+      <footer className="app-footer">
+        Unofficial demo · not affiliated with or endorsed by Karumi
+      </footer>
     </div>
   );
 }
