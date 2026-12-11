@@ -3,6 +3,7 @@ import { DiffPane } from "@/components/impact/DiffPane";
 import { GraphNodesPane } from "@/components/impact/GraphNodesPane";
 import { JourneysPane } from "@/components/impact/JourneysPane";
 import { HealActions } from "@/components/impact/HealActions";
+import { RememberImpact } from "@/components/impact/RememberImpact";
 import { analyzeDiff } from "@/lib/engine/analyze";
 import {
   appendEvent,
@@ -135,7 +136,13 @@ export default async function ImpactPage({
           </div>
         </section>
       </div>
-      <HealActions prId={prId} patch={stored.patch} />
+      <RememberImpact prId={prId} report={stored.report} status="open" />
+      <HealActions
+        prId={prId}
+        patch={stored.patch}
+        risk={stored.report.risk}
+        affectedJourneyCount={stored.report.affectedJourneyIds.length}
+      />
     </Shell>
   );
 }

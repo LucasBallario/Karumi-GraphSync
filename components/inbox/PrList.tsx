@@ -1,8 +1,18 @@
+"use client";
+
 import Link from "next/link";
-import type { PullRequestMeta } from "@/lib/types";
+import { useEffect, useState } from "react";
 import { RiskBadge } from "@/components/ui/RiskBadge";
+import { mergePrs } from "@/lib/client/runtime-state";
+import type { PullRequestMeta } from "@/lib/types";
 
 export function PrList({ prs }: { prs: PullRequestMeta[] }) {
+  const [rows, setRows] = useState(prs);
+
+  useEffect(() => {
+    setRows(mergePrs(prs));
+  }, [prs]);
+
   return (
     <div className="panel">
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
@@ -64,7 +74,7 @@ export function PrList({ prs }: { prs: PullRequestMeta[] }) {
           </tr>
         </thead>
         <tbody>
-          {prs.map((pr) => (
+          {rows.map((pr) => (
             <tr
               key={pr.id}
               style={{ borderTop: "1px solid var(--color-hairline)" }}

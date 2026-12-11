@@ -3,14 +3,18 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { saveRuntime } from "@/lib/client/runtime-state";
-import type { HealPatch } from "@/lib/types";
+import type { HealPatch, Risk } from "@/lib/types";
 
 export function HealActions({
   prId,
   patch,
+  risk,
+  affectedJourneyCount,
 }: {
   prId: string;
   patch: HealPatch;
+  risk: Risk;
+  affectedJourneyCount: number;
 }) {
   const router = useRouter();
   const [showPatch, setShowPatch] = useState(false);
@@ -30,11 +34,17 @@ export function HealActions({
       if (!res.ok) {
         throw new Error(data.error ?? "Heal failed");
       }
-      // Vercel: Sync may hit another instance; keep heal result in the browser.
+      // Vercel: other routes may hit another instance; keep results in the browser.
       saveRuntime({
         journeys: data.journeys,
         events: data.events,
-        updatedAt: new Date().toISOString(),
+        prOverrides: {
+          [prId]: {
+            risk,
+            status: "healed",
+            affectedJourneyCount,
+          },
+        },
       });
       router.push(`/sync?prId=${encodeURIComponent(prId)}`);
       router.refresh();
