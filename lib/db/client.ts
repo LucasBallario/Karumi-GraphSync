@@ -12,15 +12,30 @@ import { SCHEMA_SQL } from "./schema";
 
 let dbSingleton: Database.Database | null = null;
 
+function isServerlessFs(): boolean {
+  return Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+}
+
 export function dbPath(): string {
-  return process.env.DEMO_SYNC_DB ?? path.join(process.cwd(), "data/demo-sync.db");
+  if (process.env.DEMO_SYNC_DB) return process.env.DEMO_SYNC_DB;
+  // Vercel/Lambda: app root is read-only; /tmp is writable (ephemeral per instance).
+  if (isServerlessFs()) return path.join("/tmp", "demo-sync.db");
+  return path.join(process.cwd(), "data/demo-sync.db");
 }
 
 export function getDb(): Database.Database {
   if (dbSingleton) return dbSingleton;
   const file = dbPath();
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  dbSingleton = new Database(file);
+  try {
+    if (file !== ":memory:") {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+    }
+    dbSingleton = new Database(file);
+  } catch (err) {
+    // Last resort on locked-down hosts: in-memory (resets every cold start).
+    console.error("SQLite file open failed, falling back to :memory:", err);
+    dbSingleton = new Database(":memory:");
+  }
   dbSingleton.exec(SCHEMA_SQL);
   return dbSingleton;
 }
