@@ -45,7 +45,7 @@ export function Shell({
         <nav style={{ display: "flex", gap: 16, fontSize: 14, fontWeight: 600, alignItems: "center" }}>
           <Link href="/">Inbox</Link>
           <Link href="/sync">Sync status</Link>
-          <Link href="/api/auth/signin">Connect GitHub</Link>
+          <Link href="/connect">Connect GitHub</Link>
         </nav>
       </header>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 24px" }}>

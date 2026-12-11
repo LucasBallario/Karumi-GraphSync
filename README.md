@@ -20,15 +20,15 @@ npm run dev
 
 No GitHub setup required for the fixture path.
 
-## Connect GitHub
+## Connect GitHub (optional)
 
-Copy `.env.example` to `.env.local` and set:
+Fixtures work without GitHub. To pull live PRs:
 
-- `AUTH_SECRET`
-- `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET` (GitHub OAuth App)
-- `GITHUB_REPO` (`owner/name`)
+1. Create a GitHub OAuth App with callback `http://localhost:3000/api/auth/callback/github`
+2. Copy `.env.example` → `.env.local` and set `AUTH_SECRET`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `GITHUB_REPO`
+3. Restart `npm run dev` and open **Connect GitHub**
 
-Use **Connect GitHub** in the header. Fixtures always remain in the Inbox; live PRs merge in when auth succeeds. If GitHub errors, fixtures still work.
+Without those env vars, **Connect GitHub** shows setup instructions instead of a server error.
 
 ## GitHub Action
 
