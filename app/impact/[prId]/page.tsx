@@ -1,0 +1,111 @@
+import { Shell } from "@/components/ui/Shell";
+import { DiffPane } from "@/components/impact/DiffPane";
+import { GraphNodesPane } from "@/components/impact/GraphNodesPane";
+import { JourneysPane } from "@/components/impact/JourneysPane";
+import { HealActions } from "@/components/impact/HealActions";
+import { analyzeDiff } from "@/lib/engine/analyze";
+import {
+  appendEvent,
+  getDb,
+  getReport,
+  listPrMetas,
+  saveGraphSnapshot,
+  saveReport,
+  upsertPrMeta,
+} from "@/lib/db/client";
+import { listFixturePrs, loadFixtureDiff, loadSeed } from "@/lib/seed/load-seed";
+import { getAdapter } from "@/lib/server/get-adapter";
+import { randomUUID } from "node:crypto";
+import { notFound } from "next/navigation";
+
+export const dynamic = "force-dynamic";
+
+function ensureDb() {
+  getDb();
+  if (listPrMetas().length === 0) {
+    saveGraphSnapshot(loadSeed());
+    for (const pr of listFixturePrs()) upsertPrMeta(pr);
+  }
+}
+
+export default async function ImpactPage({
+  params,
+}: {
+  params: Promise<{ prId: string }>;
+}) {
+  const { prId } = await params;
+  ensureDb();
+  const meta =
+    listPrMetas().find((p) => p.id === prId) ??
+    listFixturePrs().find((p) => p.id === prId);
+  if (!meta) notFound();
+
+  let stored = getReport(prId);
+  const diff =
+    meta.source === "fixture" ? loadFixtureDiff(prId) : (stored ? "" : "");
+
+  if (!stored && meta.source === "fixture") {
+    const result = analyzeDiff(prId, diff, getAdapter().getGraph());
+    saveReport(result.report, result.patch);
+    upsertPrMeta({
+      ...meta,
+      risk: result.report.risk,
+      affectedJourneyCount: result.report.affectedJourneyIds.length,
+    });
+    appendEvent({
+      id: randomUUID(),
+      kind: "analyzed",
+      prId,
+      at: new Date().toISOString(),
+      message: result.report.summary,
+    });
+    appendEvent({
+      id: randomUUID(),
+      kind: "heal_proposed",
+      prId,
+      at: new Date().toISOString(),
+      message: result.patch.preview,
+    });
+    stored = result;
+  }
+
+  if (!stored) {
+    return (
+      <Shell title={meta.title}>
+        <p>No report yet. Provide a diff via the analyze API.</p>
+      </Shell>
+    );
+  }
+
+  const graph = getAdapter().getGraph();
+
+  return (
+    <Shell title={meta.title}>
+      <p style={{ marginTop: -12, marginBottom: 20, color: "var(--color-faint)" }}>
+        {stored.report.summary}
+      </p>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gap: 16,
+          marginBottom: 24,
+        }}
+      >
+        <section>
+          <h2 style={{ fontSize: 16, margin: "0 0 8px" }}>Code diff</h2>
+          <DiffPane diff={diff || "(diff unavailable)"} />
+        </section>
+        <section>
+          <h2 style={{ fontSize: 16, margin: "0 0 8px" }}>Knowledge Graph</h2>
+          <GraphNodesPane findings={stored.report.findings} graph={graph} />
+        </section>
+        <section>
+          <h2 style={{ fontSize: 16, margin: "0 0 8px" }}>Demo journeys</h2>
+          <JourneysPane report={stored.report} graph={graph} />
+        </section>
+      </div>
+      <HealActions prId={prId} patch={stored.patch} />
+    </Shell>
+  );
+}

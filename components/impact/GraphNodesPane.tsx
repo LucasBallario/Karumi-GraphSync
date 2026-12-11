@@ -1,0 +1,52 @@
+import type { Finding, KnowledgeGraph } from "@/lib/types";
+import { RiskBadge } from "@/components/ui/RiskBadge";
+
+export function GraphNodesPane({
+  findings,
+  graph,
+}: {
+  findings: Finding[];
+  graph: KnowledgeGraph;
+}) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {findings.length === 0 ? (
+        <p style={{ color: "var(--color-neutral)" }}>No graph nodes affected.</p>
+      ) : (
+        findings.map((f, i) => {
+          const node = graph.nodes.find((n) => n.id === f.nodeId);
+          return (
+            <div
+              key={`${f.nodeId}-${i}`}
+              style={{
+                border: "1px solid var(--color-hairline)",
+                borderRadius: "var(--radius-md)",
+                padding: 12,
+                background: "var(--color-canvas)",
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                <strong>{node?.label ?? "Unmapped surface"}</strong>
+                <RiskBadge risk={f.severity} />
+              </div>
+              <div style={{ fontSize: 12, color: "var(--color-neutral)", marginTop: 6 }}>
+                {f.changeType}
+                {node?.route ? ` · ${node.route}` : ""}
+              </div>
+              <div
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 11,
+                  marginTop: 8,
+                  color: "var(--color-faint)",
+                }}
+              >
+                {f.evidence}
+              </div>
+            </div>
+          );
+        })
+      )}
+    </div>
+  );
+}
