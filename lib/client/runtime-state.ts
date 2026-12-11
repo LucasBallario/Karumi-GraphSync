@@ -56,7 +56,32 @@ export function saveRuntime(partial: Partial<DemoSyncRuntime>): void {
 }
 
 export function rememberPr(prId: string, override: PrOverride): void {
+  const prev = loadRuntime()?.prOverrides[prId];
+  // Never downgrade healed → open when revisiting Impact.
+  if (prev?.status === "healed" || prev?.status === "synced") {
+    saveRuntime({
+      prOverrides: {
+        [prId]: {
+          ...override,
+          status: prev.status,
+          risk: override.risk ?? prev.risk,
+          affectedJourneyCount:
+            override.affectedJourneyCount ?? prev.affectedJourneyCount,
+        },
+      },
+    });
+    return;
+  }
   saveRuntime({ prOverrides: { [prId]: override } });
+}
+
+export function getPrOverride(prId: string): PrOverride | null {
+  return loadRuntime()?.prOverrides[prId] ?? null;
+}
+
+export function isPrHealed(prId: string): boolean {
+  const status = getPrOverride(prId)?.status;
+  return status === "healed" || status === "synced";
 }
 
 export function mergePrs(prs: PullRequestMeta[]): PullRequestMeta[] {

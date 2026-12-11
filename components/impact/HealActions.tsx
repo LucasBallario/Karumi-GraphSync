@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { saveRuntime } from "@/lib/client/runtime-state";
+import { useEffect, useState } from "react";
+import { isPrHealed, saveRuntime } from "@/lib/client/runtime-state";
 import type { HealPatch, Risk } from "@/lib/types";
 
 export function HealActions({
@@ -20,6 +21,11 @@ export function HealActions({
   const [showPatch, setShowPatch] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [healed, setHealed] = useState(false);
+
+  useEffect(() => {
+    setHealed(isPrHealed(prId));
+  }, [prId]);
 
   async function approve() {
     setBusy(true);
@@ -34,7 +40,6 @@ export function HealActions({
       if (!res.ok) {
         throw new Error(data.error ?? "Heal failed");
       }
-      // Vercel: other routes may hit another instance; keep results in the browser.
       saveRuntime({
         journeys: data.journeys,
         events: data.events,
@@ -46,6 +51,7 @@ export function HealActions({
           },
         },
       });
+      setHealed(true);
       router.push(`/sync?prId=${encodeURIComponent(prId)}`);
       router.refresh();
     } catch (e) {
@@ -59,23 +65,43 @@ export function HealActions({
       className="panel"
       style={{ padding: 20, display: "flex", flexDirection: "column", gap: 14 }}
     >
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <button
-          type="button"
-          className="btn-primary"
-          onClick={approve}
-          disabled={busy}
-        >
-          {busy ? "Applying..." : "Approve Auto-Heal"}
-        </button>
-        <button
-          type="button"
-          className="btn-secondary"
-          onClick={() => setShowPatch((v) => !v)}
-        >
-          {showPatch ? "Hide patch" : "View patch"}
-        </button>
-      </div>
+      {healed ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <p style={{ margin: 0, color: "var(--color-faint)", fontSize: 14 }}>
+            Already healed for this session. Graph patch is applied.
+          </p>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <Link href="/sync" className="btn-primary">
+              View Sync status
+            </Link>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setShowPatch((v) => !v)}
+            >
+              {showPatch ? "Hide patch" : "View patch"}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={approve}
+            disabled={busy}
+          >
+            {busy ? "Applying..." : "Approve Auto-Heal"}
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => setShowPatch((v) => !v)}
+          >
+            {showPatch ? "Hide patch" : "View patch"}
+          </button>
+        </div>
+      )}
       {error ? (
         <p style={{ color: "var(--color-accent)", margin: 0 }}>{error}</p>
       ) : null}

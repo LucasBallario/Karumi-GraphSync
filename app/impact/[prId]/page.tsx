@@ -136,7 +136,7 @@ export default async function ImpactPage({
           </div>
         </section>
       </div>
-      <RememberImpact prId={prId} report={stored.report} status="open" />
+      <RememberImpact prId={prId} report={stored.report} />
       <HealActions
         prId={prId}
         patch={stored.patch}

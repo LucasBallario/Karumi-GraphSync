@@ -1,25 +1,24 @@
 "use client";
 
 import { useEffect } from "react";
-import { rememberPr } from "@/lib/client/runtime-state";
-import type { ImpactReport, PrStatus } from "@/lib/types";
+import { getPrOverride, rememberPr } from "@/lib/client/runtime-state";
+import type { ImpactReport } from "@/lib/types";
 
 export function RememberImpact({
   prId,
   report,
-  status = "open",
 }: {
   prId: string;
   report: ImpactReport;
-  status?: PrStatus;
 }) {
   useEffect(() => {
+    const existing = getPrOverride(prId);
     rememberPr(prId, {
       risk: report.risk,
-      status,
+      status: existing?.status ?? "open",
       affectedJourneyCount: report.affectedJourneyIds.length,
     });
-  }, [prId, report, status]);
+  }, [prId, report]);
 
   return null;
 }
